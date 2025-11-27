@@ -1,0 +1,63 @@
+# OpenBao Configuration
+openbao:
+  url: "http://YOUR_OPENBAO_HOST:PORT"
+  token: "YOUR_OPENBAO_TOKEN"
+  timeout: 30
+  verify_ssl: false
+  unseal_keys:
+    - "YOUR_UNSEAL_KEY_1"
+    - "YOUR_UNSEAL_KEY_2"
+    - "YOUR_UNSEAL_KEY_3"
+
+# S3 Storage Configuration
+s3:
+  endpoint: "http://YOUR_S3_ENDPOINT:PORT"
+  bucket: "YOUR_BUCKET_NAME"
+  access_key: "YOUR_S3_ACCESS_KEY"
+  secret_key: "YOUR_S3_SECRET_KEY"
+  secure: true
+  verify_ssl: true
+  folder: "openbao"
+
+# Backup Settings
+backup:
+  prefix: "openbao"
+  retention_days: 90
+  attempts: 5
+  data_dir: "/var/lib/openbao/data"
+  service_name: "openbao"
+  backup_user: "openbao"
+  temp_dir: "/tmp"
+  days_of_month: [1, 16, 20]
+  cleanup:
+    mode: age        # age | count | disabled
+    age_days: 90     # используется при mode=age; если 0, берётся retention_days
+    keep_last: 12    # используется при mode=count
+    dry_run: false   # true = только лог, без удаления
+
+# Telegram Notifications
+telegram:
+  bot_token: "YOUR_TELEGRAM_BOT_TOKEN"
+  chat_id: YOUR_CHAT_ID
+
+# Monitoring
+monitoring:
+  prometheus_push_gateway: "http://YOUR_PROMETHEUS_GATEWAY:PORT/"
+  node_exporter_textfile: "/tmp/openbao_backup.prom"
+
+# Kubernetes Configuration
+kubernetes:
+  namespace: "openbao"
+  pod_name: "openbao-0"
+  container_name: "openbao"
+  kubeconfig: "/path/to/your/kubeconfig"  # опционально
+  context: ""                              # опционально
+
+# Remote Host Configuration
+remote_host:
+  hostname: "YOUR_REMOTE_HOST"  # Имя или IP удаленного хоста
+  port: 22                       # SSH порт
+  username: "YOUR_SSH_USERNAME"  # Пользователь для подключения
+  #key_path: "/path/to/ssh/key"   # Путь к SSH ключу (альтернатива паролю)
+  password: "YOUR_SSH_PASSWORD"  # Альтернатива: пароль
+  use_ssh: true                  # Включить SSH режим
